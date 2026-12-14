@@ -298,3 +298,13 @@ after that first frame the session only needs to stay alive
 UI animations become smooth
 ```
 
+## Independent investigation record
+
+The fork's [December 2026 investigation record](INVESTIGATION.md) organizes
+the Dell portrait-display, Calendar, and Safari tests on an M6 Mac mini.
+It separates local measurements, owner-observed results, failed probes,
+measurement corrections, and external forum evidence.
+
+These independent observations do not replicate every experiment above or
+establish a common root cause. The record includes the limitations of
+capture-based measurements and identifies controls that remain unperformed.
