@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Recovered macOS animation-investigation source, not an automatic or validated benchmark suite.",
+  "recoveryPolicy": [
+    "Retained source files and complete successful historical write/post-edit snapshots; no guessed implementations.",
+    "Descriptive .inline and .eval filenames identify complete historical commands/cells, not originally saved standalone programs.",
+    "Original defects and superseded implementations remain documented; a source hash does not establish runtime safety or measurement validity."
+  ],
+  "excludedArtifacts": [
+    "Raw logs, traces, captured screen data, screenshots, real browser/calendar data, hardware-identifying EDID/profile payloads, credentials, and compiled binaries.",
+    "Existing private workstation configuration utilities and presets, rather than independently authored investigation probes.",
+    "Generated benchmark HTML is represented by its recovered generator and instrumentation source, not asserted to be an original recovered byte snapshot."
+  ],
+  "newPackaging": [
+    {
+      "path": "dellsmooth/build.sh",
+      "origin": "New build-only packaging for retained source",
+      "verification": "Build, ad-hoc signature verification, CLI help, invalid-probe rejection, escaped output paths, and existing-output protection passed without daemon/service activation."
+    },
+    {
+      "path": "dellsmooth/LaunchAgent.plist.in",
+      "origin": "Retained service structure with executable/stdout/stderr paths parameterized",
+      "verification": "Generated property list lint and executable-path resolution passed; service was not loaded."
+    }
+  ],
+  "files": [
+    {
+      "path": "dellsmooth/main.swift",
+      "origin": "retained filesystem source",
+      "provenance": "Retained DellSmooth bundle source; final daemon and CLI implementation, 619 lines.",
+      "sha256": "493398bf00f64e6bfac7a9aa2ea6f63fce185ac438b8423045b66f404c02ec19",
+      "modifications": []
+    },
+    {
+      "path": "dellsmooth/Info.plist",
+      "origin": "retained filesystem source",
+      "provenance": "Retained DellSmooth bundle metadata; version 2 / 1.1 is historical metadata, not a compatibility guarantee.",
+      "sha256": "ec5b8f159d509b1094b5179fa48278ec4706f52bec869a7f96b473a278b78142",
+      "modifications": []
+    },
+    {
+      "path": "probes/display-modes.swift",
+      "origin": "retained filesystem source",
+      "provenance": "Retained read-only display-mode enumeration probe.",
+      "sha256": "2431f1492c9c07b99e4a6ab2892ef824905ab1bc6a2f46ec85cf044ad043c1ff",
+      "modifications": []
+    },
+    {
+      "path": "probes/menu-bar-widths.m",
+      "origin": "retained filesystem source",
+      "provenance": "Retained menu-bar geometry probe; Accessibility assumptions and results were not independently validated.",
+      "sha256": "b483a0ca7fadf2c5ae6136aead9aa7fe9e3e0daa77aceae94bb4700f884caaef",
+      "modifications": []
+    },
+    {
+      "path": "archive/menu-bar-first-attempt.m",
+      "origin": "retained filesystem source",
+      "provenance": "Retained preliminary menu-bar probe, not a supported runnable tool; source has AppKit import/type and ownership problems.",
+      "sha256": "81c9de4049cbf90b72da07fd52a76fa9a984dd19d0d0afc38f98b2beb332d15f",
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/observation/display-watch.sh",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact heredoc body from successful bash call.",
+        "snapshot": "Complete created file; no subsequent source edit observed."
+      },
+      "sha256": "26b594ffc3f1747729debf3444028b6b5f430005a54e39dc60bcc4c5835c6a29",
+      "limitations": [
+        "Writes a local system-event log if executed; no collected log is included.",
+        "Historical watcher was stopped and its files removed.",
+        "Does not measure latency or establish causation."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/presentlat.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact successful write content.",
+        "snapshot": "Complete created file; no subsequent source edit observed."
+      },
+      "sha256": "4de4e0d39a95b07cfa44dbd7513077f91e1a74daf602c6fb28ffea743cb2bc83",
+      "limitations": [
+        "The original 'on-glass' comment is preserved verbatim but overstates the method: this uses Metal presentedTime, not an optical measurement.",
+        "Opens and optionally resizes a test window.",
+        "Historical compilation/runs are evidenced; no present-day compilation or correctness audit was performed.",
+        "Original implementation is preserved without fixes."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/generate-pages.inline.py",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact Python heredoc body from successful benchmark creation command.",
+        "snapshot": "Complete inline generator. Descriptive filename assigned for recovery; it was originally passed to python3 on stdin."
+      },
+      "sha256": "a0b2a9ebeef5c872f3e49c54cc605000554c77c3fa6310b424735a88d8d18f72",
+      "limitations": [
+        "Generates a.html and b.html in the working directory; does not itself add probe.js.",
+        "Generated HTML bytes were not printed in the historical results and were not regenerated during recovery.",
+        "Synthetic page content only."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/open-pages.inline.applescript",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact osascript argument from successful benchmark creation command.",
+        "snapshot": "Complete inline AppleScript. Descriptive filename assigned for recovery."
+      },
+      "sha256": "069977040ded8158619d4f4c8bdfbf09902fdc3b8057d1e3557e223800802501",
+      "limitations": [
+        "Opens Safari documents and changes the new window's bounds.",
+        "Uses the historical temporary directory and display geometry.",
+        "The returned window title is not included."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/drive.applescript",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Complete creation heredoc with the exact subsequently successful sed substitution applied.",
+        "snapshot": "Complete final observed file."
+      },
+      "sha256": "b4b1972ba69cca9baac73c4f9c478e1bdbd0e4e0c997a2dbde8ee9a9ed458f2e",
+      "limitations": [
+        "Requires an existing two-tab Safari benchmark window and its window ID.",
+        "Changes window bounds and selected tabs.",
+        "Coordinates are the original historical test geometry."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/probe.js",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact heredoc body from successful instrumentation command.",
+        "snapshot": "Complete created file; no subsequent source edit observed."
+      },
+      "sha256": "e7da69dac7da95e0d79511f9df9c10437e1de91be1a7ea5361daac653f6f1486",
+      "limitations": [
+        "Records page-side callbacks, not optical presentation.",
+        "Reports document.title; historical use was limited to the synthetic benchmark pages.",
+        "Sends data to the page origin's /log endpoint; no recorded data is included."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/instrument-pages.inline.sh",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact page-editing statement from successful instrumentation command.",
+        "snapshot": "Complete inline statement. Descriptive filename assigned for recovery."
+      },
+      "sha256": "ce8b06e700922b269bd9c9f2ca6c36450f123aa422e26919f12449cba459f578",
+      "limitations": [
+        "Original macOS sed syntax.",
+        "Modifies a.html and b.html in the working directory.",
+        "No wrapper or directory setup has been invented."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/server.py",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact heredoc body from successful instrumentation command.",
+        "snapshot": "Complete created file; no subsequent source edit observed."
+      },
+      "sha256": "e8f4bce28f0ffdbac38b8bce0af762a796b49450ddd377448c646b00c5239b13",
+      "limitations": [
+        "Binds to loopback and serves its working directory.",
+        "Writes the historical temporary event-log path.",
+        "Original experimental server is preserved without hardening or repair; not a production service.",
+        "No event-log contents are included."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/drive.js",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact raw JXA string passed to write_text during the successful portrait benchmark evaluation.",
+        "snapshot": "Complete created file, including its leading newline and absence of a final newline."
+      },
+      "sha256": "1fe5e9a2020ab51efa1ddad87aa9bbb2dee954271f164a0ef95b09e017e1001a",
+      "limitations": [
+        "JXA for osascript, not browser JavaScript.",
+        "Changes Safari window bounds and selected tabs.",
+        "Preserves the historical busy-wait delays."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/safari-baseline.eval.py",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact successful evaluation code.",
+        "snapshot": "Complete evaluation cell. Descriptive filename assigned; the Python cell itself was not observed being saved as a file."
+      },
+      "sha256": "42c812fd95ab960c7a175529010b1e6af2afafb9a25a710245cee58753d40f69",
+      "limitations": [
+        "Requires the synthetic pages, instrumentation and running local logger.",
+        "Creates Safari documents, writes drive.js and truncates events.jsonl.",
+        "Historical labels assume portrait orientation; the cell does not set or verify it.",
+        "Loopback URLs refer only to the synthetic benchmark server.",
+        "Page-side timings are not optical presentation measurements."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/betterdisplay-function.eval.py",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact function definition extracted from a successful earlier evaluation cell, without its unrelated EDID operations.",
+        "snapshot": "Complete function definition, not a complete standalone program. Descriptive filename assigned."
+      },
+      "sha256": "15129c37c84ff47c5818daa3b145e55a81a10fe3400d266de9be36c80e5449c7",
+      "limitations": [
+        "Requires subprocess in the surrounding evaluation namespace.",
+        "Executes BetterDisplay CLI operations supplied by its caller.",
+        "No EDID payload or configuration-profile content is included."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/lagbench/safari-landscape.eval.py",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact successful orientation-comparison evaluation code.",
+        "snapshot": "Complete historical evaluation cell, not a standalone program. Descriptive filename assigned."
+      },
+      "sha256": "439def5a5c4a6172fe23aaf529806927edbb8b4a4b3982711fd620b8491000df",
+      "limitations": [
+        "Changes display rotation. Tag 22 is the historical ephemeral BetterDisplay identifier, not a portable device selector.",
+        "Depends on the preceding benchmark namespace and bd function.",
+        "Also calls sh, whose definition was not recovered from source tool-call code; it may have been supplied by the historical evaluation runtime.",
+        "No replacement helper or standalone runner has been invented.",
+        "Restoration is sequential rather than protected by a finally block; original code is preserved."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/cursor-cross/ax.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact heredoc body from successful creation/compile/run command.",
+        "snapshot": "Complete created file."
+      },
+      "sha256": "2fec94464affb56c45e67ea8e416db4ea84779bf69ae69b0bd5999f60b67e360",
+      "limitations": [
+        "Permission preflight only; does not measure latency or guarantee that a synthetic movement reproduces real mouse behavior."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/cursor-cross/bounds.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact heredoc body extracted without the surrounding unrelated process inspection.",
+        "snapshot": "Complete created file; containing tool call succeeded."
+      },
+      "sha256": "6558cf7dd475aa3b1b6653db251b5246a61ababc47e3a7cf6e1013bb374b5f7d",
+      "limitations": [
+        "Reports logical display geometry, not measured physical alignment.",
+        "Original fixed eight-display buffer is preserved."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/cursor-cross/size.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact heredoc body from successful historical physical-size probe command.",
+        "snapshot": "Complete created file; historical command subsequently removed it."
+      },
+      "sha256": "f43aa503ed03ad7e025e7b90cb358e5d34037f6436e0daeadd9045e8b8b0abc7",
+      "limitations": [
+        "Uses CoreGraphics-reported physical dimensions, not external physical measurement.",
+        "Original imports and implementation are preserved without correction."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/cursor-cross/probe.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact successful write content.",
+        "snapshot": "Complete created file; no subsequent edit observed."
+      },
+      "sha256": "c4011005e535454e4d710aa19b6f2fb8f3387fc3c2512be447b100133d0dc3a3",
+      "limitations": [
+        "Actively moves the pointer and posts synthetic events.",
+        "Hard-coded coordinates assume the historical two-display layout.",
+        "The historical investigation did not accept this as a reliable reproduction of physical edge resistance.",
+        "Original comments are retained, not endorsed as validated claims."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/cursor-cross/push.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact successful write content.",
+        "snapshot": "Complete created file; no subsequent edit observed."
+      },
+      "sha256": "15ae00e035fdd00a5eaddd2be5cc26c93e36b95e447c114ab2b77cbf9b373711",
+      "limitations": [
+        "Actively moves the pointer and posts synthetic events.",
+        "Despite the original comment's 'relative' wording, the events also contain absolute cursor positions.",
+        "Historical results showed movement bypassing real edge clamping; not a valid physical-wall reproduction.",
+        "Hard-coded horizontal origin assumes the historical layout."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/cursor-cross/snapshots/appkit-monitor.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact full newText from successful edit result.",
+        "snapshot": "Complete last observed AppKit-monitor version before a later whole-file rewrite. Originally cursor-cross.swift; recovery name distinguishes the snapshot."
+      },
+      "sha256": "102fb72913a452b1fe7e6c3b290b744726a1e28d547800ec3f5ee96887b396ef",
+      "limitations": [
+        "Experimental pointer-warping helper, not a passive measurement tool.",
+        "Superseded by the Quartz event-tap version.",
+        "Known boundary/event-delivery limitations were not repaired in this preserved snapshot."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/cursor-cross/snapshots/quartz-edge-modes.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact full newText from successful boundary-classification edit result.",
+        "snapshot": "Complete corrected edge-mode version before the physical-mapping rewrite. Originally cursor-cross.swift; recovery name distinguishes the snapshot."
+      },
+      "sha256": "0d65cb585dfc80924d37736d11c8c4ff3b2ec8caf9aaee70b89ffabb916c9ec3",
+      "limitations": [
+        "Experimental pointer-warping helper; not passive.",
+        "This is the version containing the strict half-open display-classification correction.",
+        "Superseded later in the same session; not a deployed service."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/cursor-cross/cursor-cross.swift",
+      "origin": "complete source recovered from successful historical tool records",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact full newText from the final successful source edit result.",
+        "snapshot": "Complete final observed cursor-cross.swift; recovered directly from successful edit output rather than reconstructed by guessing."
+      },
+      "sha256": "df454a4b870c5c8e94bb0e6e7c0c5c482dd275af15c6d5ff834b9bab9ac2bf35",
+      "limitations": [
+        "Experimental pointer-warping helper, not a latency benchmark or passive observer.",
+        "Physical mapping assumes alignment around the main display's midpoint.",
+        "Owner rejected the physical-mode crossing jump; straight mode was subsequently tried, then the helper was stopped and removed.",
+        "No LaunchAgent or permanent deployment was adopted.",
+        "Source comments and behavior are preserved without present-day validation."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-08/edid/build-65hz.eval.py",
+      "origin": "complete historical evaluation cell",
+      "date": "2026-12-08",
+      "provenance": {
+        "method": "Exact complete code argument recovered from persisted historical JSONL.",
+        "snapshot": "Complete evaluation cell, including input acquisition, backups, detailed-timing inspection, timing replacement, range-limit edits and checksum calculation. The descriptive filename is assigned for recovery; no standalone Python file was observed."
+      },
+      "sha256": "abef6285405bcb6955c9371b2ad5bbbd64849f3e3a759405bc8b433da685acd6",
+      "limitations": [
+        "Historical experiment, not a general-purpose or validated EDID editor.",
+        "Reads the connected display through BetterDisplay and writes local files if executed; it does not itself apply the override.",
+        "Tag 22 was an ephemeral historical BetterDisplay identifier. Hard-coded descriptor offsets and timing totals are specific to the EDID used in that experiment.",
+        "The assertions check length, a descriptor marker and checksums; they do not establish that another display or EDID is compatible.",
+        "Generated files preserve identifying information from the input EDID. Those files and all actual EDID payloads are excluded from this bundle and should not be published as test artifacts.",
+        "The historical 65 Hz signal was accepted, but frame-skipping and improved smoothness were not established before restoration.",
+        "The original algorithm and comments are unchanged; no execution or present-day validation was performed."
+      ],
+      "modifications": []
+    }
+  ]
+}

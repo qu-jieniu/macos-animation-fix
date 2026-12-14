@@ -308,3 +308,11 @@ measurement corrections, and external forum evidence.
 These independent observations do not replicate every experiment above or
 establish a common root cause. The record includes the limitations of
 capture-based measurements and identifies controls that remain unperformed.
+
+## Experiment source and tooling
+
+Recovered test scripts and the DellSmooth daemon/CLI, build packaging, and
+service template are in [experiments](experiments/README.md).
+The archive includes failed and state-changing probes, not a one-click
+benchmark suite. Its permissions, logging, and service behavior differ from
+the upstream utility; read the artifact-specific warnings before execution.

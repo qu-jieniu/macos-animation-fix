@@ -1,0 +1,6 @@
+print(bd("set","--tagID=22","--rotation=0")); time.sleep(4)
+LAND=(-1880,0,-880,1000,-1180,800)
+results.append(bench("landscape-0 #1",LAND)); results.append(bench("landscape-0 #2",LAND))
+print(bd("set","--tagID=22","--rotation=270")); time.sleep(4)
+results.append(bench("portrait-270 #3",PORTRAIT))
+print(sh("system_profiler SPDisplaysDataType | grep -A6 DELL | grep -E 'Looks|Rotation'"))

@@ -6,6 +6,8 @@ This is an independent investigation record for the `qu-jieniu/macos-animation-f
 
 This record consolidates the December 8–14 investigation, including native-animation tests, controls, and forum research. It publishes aggregate measurements and methods, not private screen contents, event titles, browser URLs, credentials, machine identifiers, or raw system logs. Temporary diagnostic programs are not a maintained benchmark suite.
 
+Recovered test source, DellSmooth daemon/CLI code, and explicitly identified new build packaging are available in [experiments](experiments/README.md). The archive preserves failed attempts and measurement limitations; it is not an automatic test suite or a claim that the historical trials were repeated.
+
 ## Contents
 
 - [Environment and configuration history](#environment-and-configuration-history)
@@ -482,4 +484,4 @@ Outstanding discriminating work is explicitly **not reported as completed**:
 - A read-only event-tap census and a narrowly scoped window-manager comparison before attributing an input-hook problem or restarting services.
 - Matched optical orientation testing if needed; the earlier subjective landscape and 90°/270° tests must not be relabeled as unperformed.
 
-No fork source-code changes, new display changes, application termination, VM changes, workaround installation, or new performance experiments were made to prepare this documentation. The history records earlier authorized experiments separately.
+The upstream application's code was not changed. Preparing this ledger and publishing the experimental sources did not install/enable the helper, change displays or VMs, terminate applications, or repeat performance experiments. Build-only and non-activating CLI verification are recorded separately in the experiment documentation. Earlier authorized interventions remain part of the history above.

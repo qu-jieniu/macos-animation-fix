@@ -1,0 +1,1 @@
+for f in a b; do grep -q probe.js $f.html || sed -i '' 's#</body>#<script src="probe.js"></script></body>#' $f.html; done
