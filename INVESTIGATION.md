@@ -289,9 +289,11 @@ All temporary timing clients were stopped/deleted; DellSmooth remained paused. A
 
 CLI development encountered failed socket/XPC attempts; early “working” statements were superseded by later failures. The eventual replacement used a per-user XPC LaunchAgent with `RunAtLoad=true`, so the original “no login startup” description no longer applied.
 
-Replacing/re-signing the app broke the match to its previous capture authorization. Resume/restart reported Screen Recording permission required; successful capture was not re-established. An initial quit allowed on-demand service reactivation; the final quit explicitly disabled the LaunchAgent. Disabled state was verified twice, with no helper process in the final listing.
+After the CLI rebuild/re-signing, resume/restart reported Screen Recording permission required; successful capture was not re-established. An initial quit allowed on-demand service reactivation; the final quit explicitly disabled the LaunchAgent. Disabled state was verified twice, with no helper process in the final listing.
 
 The installed app, bundled Swift source, CLI, and LaunchAgent plist remained. Temporary CLI builds, isolated XPC probe service, analysis/disassembly files, and permission screenshots were removed. The documentation-time process query also found no running DellSmooth executable; it did not start or uninstall anything.
+
+Recovered install commands show that the final CLI binary and app `Resources/main.swift` were updated, but the bundled `Contents/MacOS/DellSmooth` executable was not replaced by those commands. Retained source therefore does not prove the bundled executable matches it. The [new build packaging](experiments/dellsmooth/README.md) compiles one executable for both app and CLI; it does not reproduce or repair the historical installed state.
 
 **The last verified DellSmooth state was stopped/disabled after a permission-blocked rebuild.** This was the custom helper, not evidence that the upstream or forked macos-animation-fix executable had been installed. Later observer-off trials still did not establish absence of every other capture client.
 
@@ -313,6 +315,17 @@ An early Metal test used a prohibited application activation policy and produced
 This demonstrates buffering/presentation behavior for that probe. It is neither an optical measurement nor a controlled artificial-GPU-load test of Calendar/Safari. Smooth simple rendering does not prove that native application animations are healthy.
 
 An Animation Hitches trace reported an approximately 150 ms hitch for trace Display 1, but had a time-mapping problem and no useful adjacent call-stack coverage. It was retained only as limited evidence, not a causal attribution.
+
+#### Source-level invalidations
+
+Recovery of the [original source snapshots](experiments/archive/2026-12-10-14/README.md) identified additional interpretation limits:
+
+- Final `dell-native-trace/cadence.swift` appends to `scales` but never to `samples`. Its callback count comes from `zip(samples, scales)`, so printed zero counts do **not** establish that CVDisplayLink callbacks were absent.
+- The first rotation compile command printed “compiled” despite Swift errors because its pipeline lacked `pipefail`. A later rewrite compiled successfully; compilation alone does not establish a rotation change.
+- Multiple AX/menu collectors failed compilation. AX tree depth is not compositor render-layer depth or GPU cost, even for a collector that runs.
+- The dirty-rectangle SDK bridge attempts were invalid/unfinished. One generator assigned implementation text to `defs` but never appended it to the written source; missing implementations were not invented during recovery.
+
+The archived Safari observer also retains the historical CPU-units defect corrected below. These source-level findings qualify the old measurements; no performance trial was repeated to publish them.
 
 ### D14-02 — Calendar popover observations
 

@@ -5,9 +5,10 @@ This is the retained final DellSmooth source from the December investigation, **
 - `main.swift` and `Info.plist`: copied unchanged from the retained installed app bundle.
 - `build.sh`: new, build-only packaging for that recovered source.
 - `LaunchAgent.plist.in`: the retained service definition with machine-specific executable/log paths replaced by build-time substitutions.
-- The source contains both the daemon and command client. The new build exposes the client through a symlink to the app executable. The two installed historical binaries were not byte-identical; this packaging does not claim to reproduce their signatures or binary bytes.
+- The source contains both the daemon and command client; there is no separate final CLI-only source. The new build exposes the client through a symlink to the app executable.
+- The final historical install commands updated the CLI binary and the app's `Resources/main.swift`, but did **not** replace `Contents/MacOS/DellSmooth`. The two installed historical binaries were not byte-identical. Bundled source alone therefore does not establish the bundled executable's provenance; this packaging does not claim to reproduce either historical binary or signature.
 
-The earlier menu-bar app and this later CLI daemon are different revisions. This revision has no menu UI. Its last historical state was **stopped/disabled after re-signing invalidated the previous Screen Recording authorization match**. Publishing/building these files does not repair that grant or restart the installed helper.
+The earlier [menu-bar revisions](../archive/2026-12-10-14/README.md) and this later CLI daemon are different revisions. This revision has no menu UI. Its last historical state was **stopped/disabled after a permission-blocked rebuild/re-signing**. Publishing/building these files does not repair that grant or restart the installed helper.
 
 ## Build without installation
 
@@ -87,6 +88,8 @@ Use those only for the DellSmooth service you intentionally loaded. They change 
 ## Evidence boundary
 
 See [the investigation ledger](../../INVESTIGATION.md#d13-03--cli-replacement-and-last-verified-dellsmooth-state) for the historical CLI cutover, and [the tiny-capture test](../../INVESTIGATION.md#d11-04--completed-tiny-capture-off--on--off-experiment) for the earlier positive user-observed comparison. The successful historical capture comparison was not a proof that this later permission-blocked build was capture-healthy.
+
+The independently recovered final historical source matches the retained `main.swift` byte for byte. The new build compiles that source once and shares the resulting executable between app and CLI; it avoids source/binary ambiguity in the new output, not the historical capture-permission failure.
 
 The upstream README's minimal-access claims apply to the upstream application, not automatically to this helper or the other experimental tools. DellSmooth uses XPC, writes local status/log data, and has explicit service-control behavior.
 

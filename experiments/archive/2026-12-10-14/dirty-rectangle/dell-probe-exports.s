@@ -1,0 +1,4 @@
+.globl _P_kCGDisplayStreamQueueDepth, _P_kCGDisplayStreamShowCursor, _P_kCGDisplayStreamMinimumFrameTime
+_P_kCGDisplayStreamQueueDepth = _kCGDisplayStreamQueueDepth
+_P_kCGDisplayStreamShowCursor = _kCGDisplayStreamShowCursor
+_P_kCGDisplayStreamMinimumFrameTime = _kCGDisplayStreamMinimumFrameTime

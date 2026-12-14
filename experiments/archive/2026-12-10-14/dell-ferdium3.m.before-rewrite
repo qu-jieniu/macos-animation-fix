@@ -1,0 +1,34 @@
+#import <Foundation/Foundation.h>
+#import <ApplicationServices/ApplicationServices.h>
+static NSString *attr(AXUIElementRef e, NSString *name) { CFTypeRef v = NULL; if (AXUIElementCopyAttributeValue(e, (CFStringRef)name, &v) != kAXErrorSuccess || !v) return @""; NSString *s = [NSString stringWithFormat:@"%@", (__bridge id)v]; CFRelease(v); return s; }
+// Per web area: count of roles that commonly animate, and the busy/animating state flags Chromium exposes.
+static void scan(AXUIElementRef e, int depth, int cap, NSMutableDictionary *m, int *n) {
+    if (*n > cap || depth > 60) return; (*n)++;
+    NSString *role = attr(e, @"AXRole");
+    if ([role isEqualToString:@"AXBusy"] || [role isEqualToString:@"AXProgressIndicator"] || [role isEqualToString:@"AXMeter"] || [role isEqualToString:@"AXMarquee"] || [role isEqualToString:@"AXAudio"] || [role isEqualToString:@"AXVideo"] || [role isEqualToString:@"AXIncrementor"] || [role isEqualToString:@"AXTimer"] || [role isEqualToString:@"AXScrollBar"]) m[role] = @([m[role] intValue] + 1);
+    // "busy" state via AXBusy attribute on any element
+    CFTypeRef busy = NULL;
+    if (AXUIElementCopyAttributeValue(e, (CFStringRef)(NSString *)CFSTR("AXBusy"), &busy) == kAXErrorSuccess && busy) { if (CFBooleanGetValue((CFBooleanRef)busy)) m[@"busyAttr"] = @([m[@"busyAttr"] intValue] + 1); CFRelease(busy); }
+    CFArrayRef kids = NULL;
+    if (AXUIElementCopyAttributeValue(e, kAXChildrenAttribute, (CFTypeRef *)&kids) == kAXErrorSuccess && kids) {
+        for (CFIndex i = 0; i < CFArrayGetCount(kids); i++) scan((AXUIElementRef)CFArrayGetValueAtIndex(kids, i), depth + 1, cap, m, n);
+        CFRelease(kids);
+    }
+}
+int main(void) { @autoreleasepool {
+    AXUIElementRef app = AXUIElementCreateApplication(681);
+    CFArrayRef ws = NULL;
+    if (AXUIElementCopyAttributeValue(app, kAXWindowsAttribute, (CFTypeRef *)&ws) != kAXErrorSuccess || !ws) return 0;
+    CFArrayRef kids = NULL;
+    AXUIElementCopyAttributeValue((AXUIElementRef)CFArrayGetValueAtIndex(ws, 0), kAXChildrenAttribute, (CFTypeRef *)&kids);
+    NSMutableArray *stack = [NSMutableArray array];
+    for (CFIndex i = 0; i < CFArrayGetCount(kids); i++) [stack addObject:(__bridge id)CFArrayGetValueAtIndex(kids, i)];
+    NSMutableArray *areas = [NSMutableArray array];
+    while (stack.count && areas.count < 40) { AXUIElementRef e = (__bridge AXUIElementRef)stack[0]; [stack removeObjectAtIndex:0]; if ([attr(e, @"AXRole") isEqualToString:@"AXWebArea"]) { if (areas.count >= 40) break; [areas addObject:(__bridge id)e]; continue; } CFArrayRef k = NULL; if (AXUIElementCopyAttributeValue(e, kAXChildrenAttribute, (CFTypeRef *)&k) == kAXErrorSuccess && k) { for (CFIndex i = 0; i < CFArrayGetCount(k); i++) [stack addObject:(__bridge id)CFArrayGetValueAtIndex(k, i)]; CFRelease(k); } }
+    printf("webAreas=%lu\n", (unsigned long)areas.count);
+    for (id a in areas) {
+        NSMutableDictionary *m = [NSMutableDictionary dictionary]; int n = 0;
+        scan((__bridge AXUIElementRef)a, 0, 9000, m, &n);
+        printf("area elements=%-5d title='%.52s' animating=%s\n", n, attr((__bridge AXUIElementRef)a, @"AXTitle").UTF8String ?: "", [[m description] UTF8String]);
+    }
+    CFRelease(kids); CFRelease(ws); CFRelease(app); return 0; } }

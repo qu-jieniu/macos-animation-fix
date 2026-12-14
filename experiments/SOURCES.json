@@ -23,11 +23,128 @@
       "verification": "Generated property list lint and executable-path resolution passed; service was not loaded."
     }
   ],
+  "historicalCutoffUTC": "2026-12-14T18:36:29.735Z",
+  "recordedCompilerInvocations": [
+    {
+      "version": "DellSmooth menu 1.0",
+      "call": "2026-12-11T15:50:30.756Z",
+      "result": "2026-12-11T15:50:31.826Z",
+      "observed_result": "Tool succeeded; signing output reported replacement of existing signature.",
+      "compiler_command": "DEVELOPER_DIR=/Applications/Xcode-27.2.0.app/Contents/Developer /usr/bin/xcrun swiftc /tmp/dell-smooth-build.VDaz8S/DellSmooth.app/Contents/Resources/main.swift -o /tmp/dell-smooth-build.VDaz8S/DellSmooth.app/Contents/MacOS/DellSmooth -framework AppKit -framework ScreenCaptureKit -framework CoreMedia",
+      "signing_command": "codesign --force --sign - /tmp/dell-smooth-build.VDaz8S/DellSmooth.app"
+    },
+    {
+      "version": "DellSmooth cursor-including menu 1.1",
+      "call": "2026-12-11T19:22:30.836Z",
+      "result": "2026-12-11T19:22:31.570Z",
+      "observed_result": "Compiler branch succeeded; signing replaced the signature. Subsequent permission-required state is not a compiler failure.",
+      "compiler_command": "DEVELOPER_DIR=/Applications/Xcode-27.2.0.app/Contents/Developer /usr/bin/xcrun swiftc /tmp/dell-cursor-install.2c21kx/DellSmooth.app/Contents/Resources/main.swift -o /tmp/dell-cursor-install.2c21kx/DellSmooth.app/Contents/MacOS/DellSmooth -framework AppKit -framework ScreenCaptureKit -framework CoreMedia",
+      "signing_command": "codesign --force --sign - /tmp/dell-cursor-install.2c21kx/DellSmooth.app"
+    },
+    {
+      "version": "Final original daemon and CLI",
+      "call": "2026-12-14T02:09:31.811Z",
+      "result": "2026-12-14T02:09:33.572Z",
+      "observed_result": "Compiler/signing command succeeded with concurrency warnings; not Swift 6 language-mode validation.",
+      "environment": {
+        "WORK": "/tmp/dellsmooth-build.TgRhgB",
+        "SDK": "/Applications/Xcode-27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "SWIFTC": "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+      },
+      "compiler_command": "\"$SWIFTC\" -sdk \"$SDK\" -target arm64-apple-macos13 \"$WORK/main.swift\" -o \"$WORK/dellsmooth\" -framework AppKit -framework Foundation -framework CoreGraphics -framework CoreVideo -framework ScreenCaptureKit -framework CoreMedia",
+      "signing_command": "/usr/bin/codesign --force --sign - --identifier local.jieniu.DellSmooth \"$WORK/dellsmooth\"",
+      "warnings": [
+        "ControlEndpoint protocol conformance crosses main-actor isolation; warning says this becomes an error in Swift 6 language mode.",
+        "CMSampleBuffer is non-Sendable and captured by a Sendable closure."
+      ]
+    }
+  ],
+  "archiveGroupLimitations": {
+    "historical-menu-apps": [
+      "These are the historical menu app and temporary cursor test, not the later 619-line CLI daemon.",
+      "Controllers target historical menu text and stop/reopen that helper; they do not establish absence of all capture clients.",
+      "No compiler, app, service, or diagnostic was executed during this recovery."
+    ],
+    "capture-experiments": [
+      "Tiny capture first quit edit at 15:39:48 failed and was not applied; successful corrections were 15:40:00 and 15:40:30.",
+      "CursorCause final getter ABI is UInt32 and its framebuffer result is a global union, not a per-display measurement.",
+      "FrameFlow QUIET changes minimumFrameInterval to 3600 seconds on the same active stream; it is not capture off.",
+      "Controllers restore the historical menu app, not arbitrary capture clients. Source reports are not proof of perceptual improvement or causation."
+    ],
+    "read-only-private-api-and-code-inspection": [
+      "Unsupported, OS-build-specific inspection; fixed virtual addresses and ABI assumptions are historical, not portable interfaces.",
+      "The inspection programs read mapped code or metadata; merely naming a setter in a symbol list does not invoke it.",
+      "GPU-state getter uses reset=false. No new execution or new diagnostic output is included.",
+      "Existing unused functions are retained as source provenance rather than refactored."
+    ],
+    "timing-and-original-cli-support": [
+      "CVDisplayLink callback cadence and reported VBL delta are not measurements of displayed frames or scanout.",
+      "The CoreAnimation/private-counter measure helper uses renderIndex 0 without asserting it is Dell; its counters are not validated presentation FPS.",
+      "permission.swift calls CGRequestScreenCaptureAccess and is not a passive permission check.",
+      "The XPC ping helper and probe LaunchAgent are historical support probes, not the final DellSmooth service.",
+      "Final daemon/CLI source is stored once at dellsmooth/main.swift; no separate CLI-only source file was observed."
+    ],
+    "inventories-and-invalid-probes": [
+      "The final cadence.swift callback no longer appends to samples after the successful 03:44:40 edit. Its printed callbacks=0 counts an always-empty zipped sample array; it does not demonstrate that CVDisplayLink delivered no callbacks.",
+      "Swift AX-depth helper failed on the inserted ApplicationServices.AXUIElement module; it is not a valid tree-depth measurement.",
+      "The CGDisplayStream dirty-rectangle helper was invalid/unfinished; subsequent source-generation commands are archived separately, not treated as working capture.",
+      "proc_pid_rusage CPU arithmetic in the passive-latency helper treats Mach ticks as nanoseconds. Recorded host timebase was 125/3; uncorrected CPU percentages are not valid.",
+      "Display/window inventory programs can print serials or window titles if executed. No historical private output is included here.",
+      "Resource/VM fields are historical collection scope only, not a RAM causal investigation or finding."
+    ],
+    "native-metal-variants": [
+      "The initial probe retains NSApplicationActivationPolicyProhibited and was invalid because its window was black/nonvisible.",
+      "The later baseline uses Accessory activation plus NSPanel and visibility/actual-display checks; the default drawable count was observed as 3.",
+      "The count-2 revision changes only this probe's CAMetalLayer and adds drawable acquisition/GPU/presentation timing fields. It is not a global macOS fix.",
+      "The optional screencapture captures the probe window for visibility evidence. No screenshot or raw diagnostic result is included.",
+      "Resource fields in the invalid probe are historical scope only, not a RAM causal finding."
+    ],
+    "calendar-and-safari": [
+      "Calendar final snapshot is the pre-sampled, single-open/single-close revision, not the initial three-cycle version. It opens an existing AX event and sends Escape; event contents are not archived.",
+      "Historical target PIDs and display geometry remain literal source inputs; these are not current runnable targets.",
+      "Safari observer saves timing/count/geometry metadata, not image files; downscaled pixel changes are a proxy, not optical frame presentation.",
+      "Safari observer proc_pid_rusage CPU values retain the historical Mach-timebase error. Apply the recorded 125/3 conversion when interpreting old percentages; unavailable CPU access is NaN, not zero.",
+      "Corrected drag helper clears event flags and sets deltas; the initial synthetic drag failed to detach. Manual and controlled drag results must remain distinct.",
+      "Observer stop proves only this observer stopped. It does not establish absence of DellSmooth or all other capture clients.",
+      "Calendar sources were cleaned at 17:04; Safari observer/drag sources at 18:13. Bodies were recovered from original tool arguments, not retained live diagnostic files."
+    ],
+    "instruments-lifecycle-and-watchdogs": [
+      "Watchdogs may stop or kill the specifically checked Instruments process. Hardcoded historical PIDs and temporary workspace paths are not current targets.",
+      "These wrappers preserve attempted/aborted recorder lifecycles; source existence is not evidence of a usable trace.",
+      "vm_io.sh is historical resource collection scope only, not a RAM causal line.",
+      "Log/event counts and run-loop wait stacks alone do not establish cause. No raw trace, saved event payload, private cache path, or image is included."
+    ],
+    "original-embedded-trace-and-ui-control-bodies": [
+      "These files are archival command records, not a newly approved workflow. They include original compilation, launch, privileged tracing, synthetic input, or display-setting commands; do not execute them as source recovery.",
+      "Rotation helpers and raw display-mode A/B/C commands may change display state. The A/B/C script's final restore is not an interrupt-safe trap.",
+      "Trace reservation/circular-buffer probes are historical tracing controls, not a RAM-causation claim; failed/aborted attempts are retained.",
+      "Signpost collector is the final readiness-gated count-only version; repeated earlier invocations are consolidated, not represented as new experiments.",
+      "Safari controls operate on marker-owned test windows; marker-file contents and raw browser data are not included.",
+      "The privileged WindowServer/GPU wrapper starts sample and powermetrics, not an SCK observer. That alone does not prove all capture clients were absent."
+    ],
+    "original-ax-and-menu-inventory": [
+      "Accessibility structure is not compositor render-layer depth or GPU execution cost.",
+      "Some helpers print AX titles, values or window names if executed; no actual collected browser/AX content is included.",
+      "Historical hardcoded process IDs are not current targets.",
+      "Failed variants and subsequent ownership/bridging corrections are preserved. No new compilation or execution occurred."
+    ],
+    "invalid-dirty-rectangle-sdk-bridge": [
+      "SDK obsoletion workarounds are preserved as failed source attempts, not a guard/authorization bypass.",
+      "The first generated C file contains the original invalid enum declaration.",
+      "The second command assigns a defs string but never appends it to s before writing. This recovery does not invent or append missing implementations.",
+      "No working dirty-rectangle capture result is established by these source bodies."
+    ],
+    "superseded-original-daemon": [
+      "Historical socket-control prototype, including failed/timeout-era development; archive separately and do not substitute it for the final XPC daemon.",
+      "The successful 01:53:17 edit was indentation-adjusted by the original edit tool; the observed result shows an eight-space outer if block.",
+      "No installation, service loading, capture, compiler, or test execution occurred during recovery."
+    ]
+  },
   "files": [
     {
       "path": "dellsmooth/main.swift",
       "origin": "retained filesystem source",
-      "provenance": "Retained DellSmooth bundle source; final daemon and CLI implementation, 619 lines.",
+      "provenance": "Retained DellSmooth bundle source; final daemon and CLI implementation, 619 lines. Byte-identical to the independently recovered final historical source. Original final install commands updated the CLI binary and Resources source, not the bundled app executable.",
       "sha256": "493398bf00f64e6bfac7a9aa2ea6f63fce185ac438b8423045b66f404c02ec19",
       "modifications": []
     },
@@ -403,6 +520,1722 @@
         "The historical 65 Hz signal was accepted, but frame-skipping and improved smoothness were not established before restoration.",
         "The original algorithm and comments are unchanged; no execution or present-day validation was performed."
       ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-menu/1.0/main.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "historical-menu-apps",
+      "provenance": {
+        "date": "2026-12-11T15:49:20.251Z",
+        "method": "Complete recorded write plus only successful edits",
+        "status": "Final historical menu-version snapshot",
+        "edits": [
+          "2026-12-11T15:50:12.635Z"
+        ],
+        "original_path": "/tmp/dell-smooth-build.VDaz8S/DellSmooth.app/Contents/Resources/main.swift"
+      },
+      "sha256": "31f50164dc99efb92e955f1fe6610953f15b61487ff74dea6769baaa94b5c97c",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-menu/1.0/Info.plist",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "historical-menu-apps",
+      "provenance": {
+        "date": "2026-12-11T15:49:20.251Z",
+        "method": "Complete recorded write plus only successful edits",
+        "status": "Final historical menu-version snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-smooth-build.VDaz8S/DellSmooth.app/Contents/Info.plist"
+      },
+      "sha256": "24f327970d4d8df192626f673542c71ee1fa086911d7a41efbe8ca84aed0f99e",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-menu/cursor-test/DellCursorTest.app/Contents/main.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "historical-menu-apps",
+      "provenance": {
+        "date": "2026-12-11T15:49:20.251Z",
+        "method": "Complete recorded write plus only successful edits",
+        "status": "Final historical menu-version snapshot",
+        "edits": [
+          "2026-12-11T15:50:12.635Z",
+          "2026-12-11T19:15:43.940Z"
+        ],
+        "copy_base": "/tmp/dell-smooth-build.VDaz8S/DellSmooth.app/Contents/Resources/main.swift",
+        "copy_revision_date": "2026-12-11T19:15:43.940Z",
+        "original_path": "/tmp/dell-cursor-test.CSH7xx/DellCursorTest.app/Contents/Resources/main.swift"
+      },
+      "sha256": "0ea56545536f2dc237810307d310f29e772c06f5cbdeec85b345bfd7dfc21330",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-menu/cursor-test/DellCursorTest.app/Contents/Info.plist",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "historical-menu-apps",
+      "provenance": {
+        "date": "2026-12-11T15:49:20.251Z",
+        "method": "Complete recorded write plus only successful edits",
+        "status": "Final historical menu-version snapshot",
+        "edits": [
+          "2026-12-11T19:15:43.940Z"
+        ],
+        "copy_base": "/tmp/dell-smooth-build.VDaz8S/DellSmooth.app/Contents/Info.plist",
+        "copy_revision_date": "2026-12-11T19:15:43.940Z",
+        "original_path": "/tmp/dell-cursor-test.CSH7xx/DellCursorTest.app/Contents/Info.plist"
+      },
+      "sha256": "01c2447ab7995ec3b4381ccce147652e3cccc1783026a24c85a4369664ed8669",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-menu/cursor-test/run.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "historical-menu-apps",
+      "provenance": {
+        "date": "2026-12-11T19:16:35.754Z",
+        "method": "Complete recorded write plus only successful edits",
+        "status": "Final historical menu-version snapshot",
+        "edits": [
+          "2026-12-11T19:17:21.776Z"
+        ],
+        "original_path": "/tmp/dell-cursor-test.CSH7xx/run.sh",
+        "privacy_changes": [
+          "Original home-directory app literal replaced with HOME expansion"
+        ]
+      },
+      "sha256": "5fa97ea0b2ea5de53ef11d94ecdd3e3baad26cbdd073008d2f1a35d80c2224ae",
+      "limitations": [],
+      "modifications": [
+        "Original home-directory app literal replaced with HOME expansion"
+      ]
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-menu/1.1/main.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "historical-menu-apps",
+      "provenance": {
+        "date": "2026-12-11T15:49:20.251Z",
+        "method": "Complete recorded write plus only successful edits",
+        "status": "Final historical menu-version snapshot",
+        "edits": [
+          "2026-12-11T15:50:12.635Z",
+          "2026-12-11T19:22:22.060Z"
+        ],
+        "copy_base": "/tmp/dell-smooth-build.VDaz8S/DellSmooth.app/Contents/Resources/main.swift",
+        "copy_revision_date": "2026-12-11T19:22:22.060Z",
+        "original_path": "/tmp/dell-cursor-install.2c21kx/DellSmooth.app/Contents/Resources/main.swift"
+      },
+      "sha256": "0ffa92b91b1bcd61219815b44d1ac775d8f5858741ab7f4e33aec5fba88d7933",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-menu/1.1/Info.plist",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "historical-menu-apps",
+      "provenance": {
+        "date": "2026-12-11T15:49:20.251Z",
+        "method": "Complete recorded write plus only successful edits",
+        "status": "Final historical menu-version snapshot",
+        "edits": [
+          "2026-12-11T19:22:22.060Z"
+        ],
+        "copy_base": "/tmp/dell-smooth-build.VDaz8S/DellSmooth.app/Contents/Info.plist",
+        "copy_revision_date": "2026-12-11T19:22:22.060Z",
+        "original_path": "/tmp/dell-cursor-install.2c21kx/DellSmooth.app/Contents/Info.plist"
+      },
+      "sha256": "ec5b8f159d509b1094b5179fa48278ec4706f52bec869a7f96b473a278b78142",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-gpu-heartbeat/main.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T04:26:58.660Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-gpu-heartbeat.KZvIMT/main.swift"
+      },
+      "sha256": "19239453eb8a1424bf724389a2cac3d758a514f93b558b6590eaaf7614da7077",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-capture/main.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T15:39:31.008Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [
+          "2026-12-11T15:40:00.489Z",
+          "2026-12-11T15:40:30.009Z"
+        ],
+        "original_path": "/tmp/dell-capture.mgHEps/main.swift"
+      },
+      "sha256": "a184cfcda9eade50067c12e7862ccd42a68510b49df56cc81d499f6b06bc5c7a",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-capture/DellCaptureProbe.app/Contents/Info.plist",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T15:39:31.008Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-capture.mgHEps/DellCaptureProbe.app/Contents/Info.plist"
+      },
+      "sha256": "9d7d42b9f4e502d3e689b944e90b3c187d60789d32c3b18a10376722a0456a5b",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-cursor-cause/main.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T20:11:24.685Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [
+          "2026-12-11T20:16:48.340Z"
+        ],
+        "original_path": "/tmp/dell-cursor-cause.YJ8B30/main.swift"
+      },
+      "sha256": "e6430a4587c2b973380ddff95afdd5807f636494478d78ba95d0443e0634c32e",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-cursor-cause/CursorCause.app/Contents/Info.plist",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T20:11:24.685Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-cursor-cause.YJ8B30/CursorCause.app/Contents/Info.plist"
+      },
+      "sha256": "6dbce665349c7764a1c3c05a5ee721ed5df128ba73abb7f50951fb3b7053de31",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-cursor-cause/run.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T20:12:38.673Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [
+          "2026-12-11T20:16:48.340Z"
+        ],
+        "original_path": "/tmp/dell-cursor-cause.YJ8B30/run.sh",
+        "privacy_changes": [
+          "Original home-directory app literal replaced with HOME expansion"
+        ]
+      },
+      "sha256": "b9edd7143b66eb2e7722da52e49eab19e3cfe940318d6ddac14a5a12dda01d5e",
+      "limitations": [],
+      "modifications": [
+        "Original home-directory app literal replaced with HOME expansion"
+      ]
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-frameflow/main.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T20:40:59.238Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-frameflow.kJNPrm/main.swift"
+      },
+      "sha256": "c0b5de026f625d9bf5236396284541aa866e11875f3f95e82ed5c1de160a1810",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-frameflow/FrameFlow.app/Contents/Info.plist",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T20:40:59.238Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-frameflow.kJNPrm/FrameFlow.app/Contents/Info.plist"
+      },
+      "sha256": "e245a355d7cdc8791c277acd9d4ddb6b64c342fb13a706a0d175a383a794f22e",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-frameflow/run.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "capture-experiments",
+      "provenance": {
+        "date": "2026-12-11T20:40:59.238Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-frameflow.kJNPrm/run.sh",
+        "privacy_changes": [
+          "Original home-directory app literal replaced with HOME expansion"
+        ]
+      },
+      "sha256": "be700b3686b6d2e86c8750025821937c701f38b59dbecd10818b8652c3820047",
+      "limitations": [],
+      "modifications": [
+        "Original home-directory app literal replaced with HOME expansion"
+      ]
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-gpu-query/query.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-11T05:05:23.147Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-gpu-query.gIXnJQ/query.m"
+      },
+      "sha256": "83561eea4bf50b620d99ba5c4a4c122497021e0759ed1eb06aa532e05af11af8",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-counter-code/inspect.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-11T21:03:31.862Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-counter-code.diKq74/inspect.c"
+      },
+      "sha256": "99013d6bd66a59b3628816fe9c9b4b81a2b20b533403c88dcb63d2d2c64e9b05",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-counter-code/vtable.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-11T21:10:01.475Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-counter-code.diKq74/vtable.c"
+      },
+      "sha256": "792f263ecc4dbe01205155f8e9ce07de395923763666a1d4eb541bcc58f1d589",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-flag-receiver/resolve.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-11T21:22:33.332Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [
+          "2026-12-11T21:24:01.455Z"
+        ],
+        "original_path": "/tmp/dell-flag-receiver.OyIYEN/resolve.c"
+      },
+      "sha256": "b0c6b5a69972bddf4278c94666c0709384f1cbdcd13d3ca0a199ef5caa38c344",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-update-signature/inspect.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-11T21:32:38.131Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-update-signature.3QxQIP/inspect.c"
+      },
+      "sha256": "98731bf8b3abf7b361b57bb144d6da5fe084b5ee9a275a6d2852ab1dece47326",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-update-signature/prologue.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-11T21:34:02.139Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-update-signature.3QxQIP/prologue.c"
+      },
+      "sha256": "f2fcc575f2953956849db30fde88f4bed03b250116ed91d9266af3dc30108771",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-update-flags/inspect.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-11T21:38:44.095Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-update-flags.X77qn1/inspect.c"
+      },
+      "sha256": "ba6f73814475449ddc2130262779a35a67f958f15fb4f95f6f8747268626ef4a",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-packed-flags/inspect.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-13T18:25:31.917Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [
+          "2026-12-13T18:27:43.262Z",
+          "2026-12-13T18:29:41.500Z",
+          "2026-12-13T18:30:16.027Z",
+          "2026-12-13T18:32:04.687Z",
+          "2026-12-13T18:34:32.607Z",
+          "2026-12-13T18:35:55.482Z",
+          "2026-12-13T18:38:05.265Z",
+          "2026-12-13T18:39:10.367Z",
+          "2026-12-13T18:40:02.200Z",
+          "2026-12-13T18:40:31.887Z",
+          "2026-12-13T18:41:32.686Z"
+        ],
+        "original_path": "/tmp/dell-packed-flags.sWhFR7/inspect.c"
+      },
+      "sha256": "ae063ac3f5b25b8825a8179ba54e0257692dd149b0bd9d08169bcb5475d9882e",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-detach-trial/inspect.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-13T20:46:10.437Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-detach-trial.ArNG5H/inspect.c"
+      },
+      "sha256": "d8467f6448d025c799c85943a6fc28b989f9fce4597f3862123442c12eb67812",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-alternative-controls/inspect.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-13T21:03:01.447Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-alternative-controls.C8yOvK/inspect.c"
+      },
+      "sha256": "eab3ea89c501bb062d1172412cc9f230fd8b39f2512f34e2f8068191ff8d15e2",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-cursor-policy/inspect.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-13T21:27:32.973Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [
+          "2026-12-13T21:29:06.929Z",
+          "2026-12-13T21:29:31.402Z"
+        ],
+        "original_path": "/tmp/dell-cursor-policy.Re3kAr/inspect.c"
+      },
+      "sha256": "2684b0f983d6937e19493499bd74276241a3590a133d0ad8185399f44723ee1f",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-cadence-policy/inspect.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "read-only-private-api-and-code-inspection",
+      "provenance": {
+        "date": "2026-12-13T21:55:59.062Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical inspection snapshot",
+        "edits": [
+          "2026-12-13T21:58:11.568Z"
+        ],
+        "original_path": "/tmp/dell-cadence-policy.T4xUD8/inspect.c"
+      },
+      "sha256": "a65db9f6ef328b9e7fa1da7cdc71b271b1314bf0c5907e72d5f3a4d791c3e5c9",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-detach-trial/option.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "local-display-control-probes",
+      "provenance": {
+        "date": "2026-12-13T20:48:17.302Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot; not executed in recovery",
+        "edits": [
+          "2026-12-13T20:50:07.736Z",
+          "2026-12-13T20:53:34.833Z"
+        ],
+        "original_path": "/tmp/dell-detach-trial.ArNG5H/option.c"
+      },
+      "sha256": "622881f1f9c4af7891c5716ba9a13c793b79c06ab3db56d6c7f510d5cfb8352b",
+      "limitations": [
+        "Unsupported private detachment debug-option RPC, including a setter. Historical get attempts were guard-rejected; no successful option change is established. Reply-port construction is preserved as the recorded attempt, not represented as a guard bypass. Archive only; do not execute as a recovery step."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-alternative-controls/probe.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "local-display-control-probes",
+      "provenance": {
+        "date": "2026-12-13T21:04:14.333Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot; not executed in recovery",
+        "edits": [],
+        "original_path": "/tmp/dell-alternative-controls.C8yOvK/probe.c"
+      },
+      "sha256": "dd670b7a2b501e0bc0248e14f76636ea512efd403aeb9c6b9dbd7a88a42742f1",
+      "limitations": [
+        "Read-only metadata/getter probe; does not call a debug-option setter."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-alternative-controls/cg-preflight.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "local-display-control-probes",
+      "provenance": {
+        "date": "2026-12-13T21:07:40.169Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot; not executed in recovery",
+        "edits": [],
+        "original_path": "/tmp/dell-alternative-controls.C8yOvK/cg-preflight.c"
+      },
+      "sha256": "732104f8c2481284c124a39344a1013b9dfe994b405e811e5d7fdeae0b84bc28",
+      "limitations": [
+        "Not read-only: calls CGSSetDebugOptions with the previously read flags, then reads back."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-alternative-controls/transparency.applescript",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "local-display-control-probes",
+      "provenance": {
+        "date": "2026-12-13T21:11:16.086Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot; not executed in recovery",
+        "edits": [
+          "2026-12-13T21:12:30.425Z"
+        ],
+        "original_path": "/tmp/dell-alternative-controls.C8yOvK/transparency.applescript"
+      },
+      "sha256": "7bbe989b35a9b78cd2fed618b9f03fe25c1650ee7edbad706cb3ccdcaa71bde3",
+      "limitations": [
+        "Supported Reduce Transparency UI trial with restoration; paused DellSmooth status is not proof that all capture clients are absent."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-alternative-controls/trial.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "local-display-control-probes",
+      "provenance": {
+        "date": "2026-12-13T21:13:19.659Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot; not executed in recovery",
+        "edits": [],
+        "original_path": "/tmp/dell-alternative-controls.C8yOvK/trial.sh"
+      },
+      "sha256": "eed112056473fd197fa094656a2084f9611fc755103d02a90fca71a27dc0822b",
+      "limitations": [
+        "Supported Reduce Transparency UI trial with restoration; paused DellSmooth status is not proof that all capture clients are absent."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-cursor-policy/cursor.mm",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "local-display-control-probes",
+      "provenance": {
+        "date": "2026-12-13T21:30:30.380Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot; not executed in recovery",
+        "edits": [
+          "2026-12-13T21:32:45.623Z"
+        ],
+        "original_path": "/tmp/dell-cursor-policy.Re3kAr/cursor.mm"
+      },
+      "sha256": "f6b641a5d9b19f6f0bee60888432cb72cddd056f0b75feb42cddadbc345f78e6",
+      "limitations": [
+        "Unsupported live cursor-scale trial: normal 15s, scale 4 for 60s, restore and normal 15s; signals attempt restoration. Global framebuffer cursor flags are not per-display API values."
+      ],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-cadence-policy/timing.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "timing-and-original-cli-support",
+      "provenance": {
+        "date": "2026-12-13T21:59:22.218Z",
+        "method": "Complete raw write plus recorded successful literal edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-cadence-policy.T4xUD8/timing.m"
+      },
+      "sha256": "f196303dd382a9990322293ed620a1b20d838d5df17870c1373970785714d639",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-displaylink-trial/client.mm",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "timing-and-original-cli-support",
+      "provenance": {
+        "date": "2026-12-13T22:40:31.899Z",
+        "method": "Complete raw write plus recorded successful literal edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-displaylink-trial.M34uCJ/client.mm"
+      },
+      "sha256": "2950ed4ee4439821b271df46a68e2b1eb1359c6b468d832ca43ced94d38fd2b1",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-staged-probe/staged.mm",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "timing-and-original-cli-support",
+      "provenance": {
+        "date": "2026-12-13T22:53:05.350Z",
+        "method": "Complete raw write plus recorded successful literal edits",
+        "status": "Final historical snapshot",
+        "edits": [
+          "2026-12-13T22:53:11.828Z"
+        ],
+        "original_path": "/tmp/dell-staged-probe.CpI3nr/staged.mm"
+      },
+      "sha256": "9e0b7a29839a7cb0e95082b9aa48e69bdd473e2fb4115b9e0f161a816d27b61b",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-animation-measure/measure.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "timing-and-original-cli-support",
+      "provenance": {
+        "date": "2026-12-14T01:40:44.778Z",
+        "method": "Complete raw write plus recorded successful literal edits",
+        "status": "Final historical snapshot",
+        "edits": [
+          "2026-12-14T01:40:53.711Z",
+          "2026-12-14T01:41:06.024Z",
+          "2026-12-14T01:41:07.347Z",
+          "2026-12-14T01:41:20.985Z",
+          "2026-12-14T01:41:22.771Z",
+          "2026-12-14T01:41:24.592Z",
+          "2026-12-14T01:41:27.084Z",
+          "2026-12-14T01:41:35.615Z",
+          "2026-12-14T01:41:46.630Z",
+          "2026-12-14T01:41:48.366Z",
+          "2026-12-14T01:41:52.666Z",
+          "2026-12-14T01:41:57.324Z",
+          "2026-12-14T01:42:02.280Z",
+          "2026-12-14T01:42:04.048Z",
+          "2026-12-14T01:42:15.505Z",
+          "2026-12-14T01:43:00.031Z",
+          "2026-12-14T01:43:01.817Z",
+          "2026-12-14T01:43:13.037Z",
+          "2026-12-14T01:43:15.290Z",
+          "2026-12-14T01:44:00.913Z",
+          "2026-12-14T01:44:02.850Z"
+        ],
+        "original_path": "/tmp/dell-animation-measure.r39T8w/measure.swift"
+      },
+      "sha256": "ef6a8a398bd6593ce4760331011867b823ca9e82ad6eebfaf993ea8f34066458",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-animation-measure/timing.mm",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "timing-and-original-cli-support",
+      "provenance": {
+        "date": "2026-12-14T01:43:18.406Z",
+        "method": "Complete raw write plus recorded successful literal edits",
+        "status": "Final historical snapshot",
+        "edits": [
+          "2026-12-14T01:44:22.771Z",
+          "2026-12-14T01:44:24.614Z"
+        ],
+        "original_path": "/tmp/dell-animation-measure.r39T8w/timing.mm"
+      },
+      "sha256": "9b8fb2738ebea669aa62d6ccbd3aa3b751c0fdfa703c6c73d10ba7228a92561f",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-build/xpcprobe.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "timing-and-original-cli-support",
+      "provenance": {
+        "date": "2026-12-14T02:01:03.312Z",
+        "method": "Complete raw write plus recorded successful literal edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dellsmooth-build.TgRhgB/xpcprobe.swift"
+      },
+      "sha256": "2a6a247594ee76c3fda185a8e7ebfd8790a0e9ad51be905d9b7f474f6a0dbe46",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-build/local.jieniu.DellSmooth.probe.plist",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "timing-and-original-cli-support",
+      "provenance": {
+        "date": "2026-12-14T02:01:05.370Z",
+        "method": "Complete raw write plus recorded successful literal edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dellsmooth-build.TgRhgB/local.jieniu.DellSmooth.probe.plist"
+      },
+      "sha256": "8971ccb4c5aabbde435dc812893240d2ad8350b23d3e43fb64e77fe21022eb08",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-build/permission.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "timing-and-original-cli-support",
+      "provenance": {
+        "date": "2026-12-14T02:05:05.120Z",
+        "method": "Complete raw write plus recorded successful literal edits",
+        "status": "Final historical snapshot",
+        "edits": [],
+        "original_path": "/tmp/dellsmooth-build.TgRhgB/permission.swift"
+      },
+      "sha256": "da3daa0926fcd9ce671dc6775cfafcd59628957609dcdb86ca99ebc1136e6176",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-native-trace/modes.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T02:20:17.166Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Last recorded snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-native-trace.YGKlto/modes.swift"
+      },
+      "sha256": "2431f1492c9c07b99e4a6ab2892ef824905ab1bc6a2f46ec85cf044ad043c1ff",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-native-trace/modes.swift.before-rewrite",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T02:20:06.282Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Earlier failed or superseded pre-rewrite snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-native-trace.YGKlto/modes.swift",
+        "archive_name_note": "before-rewrite is an archive label, not a historical filename"
+      },
+      "sha256": "d8b6dce8ea0db8bdc7a763789915812df157588b4d28d8154f2ac1b5840c1156",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-native-trace/online.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T02:24:19.334Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Last recorded snapshot",
+        "edits": [
+          "2026-12-14T02:24:25.730Z",
+          "2026-12-14T02:24:32.999Z"
+        ],
+        "original_path": "/tmp/dell-native-trace.YGKlto/online.swift"
+      },
+      "sha256": "8279f97a3db3dc3982124dddb95f5a03ca4dc26aec186e83d71804208b939a3c",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-native-trace/windows.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T03:39:09.843Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Last recorded snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-native-trace.YGKlto/windows.swift"
+      },
+      "sha256": "3a929ae881ae645ce4ff82dcec3c78a496e2cd5b7b8e84f06c9c56caf759b0c2",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-native-trace/cadence.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T03:43:21.134Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Last recorded snapshot",
+        "edits": [
+          "2026-12-14T03:44:40.118Z",
+          "2026-12-14T03:44:57.095Z",
+          "2026-12-14T03:45:34.431Z"
+        ],
+        "original_path": "/tmp/dell-native-trace.YGKlto/cadence.swift"
+      },
+      "sha256": "fbdd56b48e251689fe7c74af6b8e7f39abbcdac2b7be83288d9e06b8653d6ab6",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-native-trace/cadence.swift.before-rewrite",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T03:39:38.469Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Earlier failed or superseded pre-rewrite snapshot",
+        "edits": [
+          "2026-12-14T03:41:58.834Z",
+          "2026-12-14T03:42:31.891Z"
+        ],
+        "original_path": "/tmp/dell-native-trace.YGKlto/cadence.swift",
+        "archive_name_note": "before-rewrite is an archive label, not a historical filename"
+      },
+      "sha256": "01efaa9e8dce55de0068d2380cb9f6edb5099c36a418d66dfaab504888b75dbc",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-dirty.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T04:09:02.995Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Source after Mach header insertion, before subsequent SDK-bridge shell rewrites",
+        "edits": [
+          "2026-12-14T04:09:17.186Z"
+        ],
+        "original_path": "/tmp/dell-dirty.m"
+      },
+      "sha256": "73397a87b5ee558aeae9efc45821a6ebc77f7417d12dae2536a4c53c97303096",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-wincount.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T14:20:46.188Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Last recorded snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-wincount.swift"
+      },
+      "sha256": "ec890dfcb5b7e0d41e2beff3e95351ba0d41b6ccd0db63eda6348a3f27487871",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-axdepth.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T14:20:54.311Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Last recorded snapshot",
+        "edits": [],
+        "shell_edit": {
+          "date": "2026-12-14T14:21:02.170Z",
+          "method": "Recorded sed insertion; subsequent compiler error names inserted module at line 3"
+        },
+        "original_path": "/tmp/dell-axdepth.swift"
+      },
+      "sha256": "ace52a3b2806af58890e8e8ec396af83735eeec325730d5d42b18ad8859ae839",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-passive-latency.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "inventories-and-invalid-probes",
+      "provenance": {
+        "date": "2026-12-14T15:50:35.317Z",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Last recorded snapshot",
+        "edits": [],
+        "original_path": "/tmp/dell-passive-latency.c"
+      },
+      "sha256": "0b7921136eff0f716f290eda6eb4e320b7f22ac761496a203527da4dcc866993",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/metal/invalid-prohibited-window.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "native-metal-variants",
+      "provenance": {
+        "date": "2026-12-14T15:55:46.374Z",
+        "original_path": "/tmp/dell-present-probe.m",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Invalid black/nonvisible window trial; not valid display-cadence evidence",
+        "edits": [
+          "2026-12-14T15:56:15.288Z"
+        ]
+      },
+      "sha256": "956c899af1ad53e619a4b53092acfb91e8a3469255d7a3bda00e01996e20316d",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/metal/drawable-count-2.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "native-metal-variants",
+      "provenance": {
+        "date": "2026-12-14T16:14:03.591Z",
+        "original_path": "/tmp/dell-cadence-visible.m",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final historical snapshot",
+        "edits": [
+          "2026-12-14T16:16:48.485Z"
+        ]
+      },
+      "sha256": "a5c6218aec6a1cac2a1e765f43ccf2a28b2293166b57d75ea243f3b1024e1951",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/metal/default-drawable-count.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "native-metal-variants",
+      "provenance": {
+        "date": "2026-12-14T16:14:03.591Z",
+        "original_path": "/tmp/dell-cadence-visible.m",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Valid visibility-checked default-count baseline before count-2 edit",
+        "edits": []
+      },
+      "sha256": "71e78eef51073c6b25ecccf76ccbdcd4d65af25a71a99aba5aa701112ea431ee",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/calendar-trace-values.xsl",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "calendar-and-safari",
+      "provenance": {
+        "date": "2026-12-14T16:32:43.658Z",
+        "original_path": "/tmp/calendar-trace-values.xsl",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final pre-cleanup snapshot",
+        "edits": []
+      },
+      "sha256": "8c2cb10bb74cffa61190db476b972380bad9573b1fd336e8da79b78dbb094c32",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/calendar-ui-structure.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "calendar-and-safari",
+      "provenance": {
+        "date": "2026-12-14T16:37:41.009Z",
+        "original_path": "/tmp/calendar-ui-structure.swift",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final pre-cleanup snapshot",
+        "edits": [
+          "2026-12-14T16:38:53.496Z"
+        ]
+      },
+      "sha256": "63b2c609ccffb406214e455f2a8ed407edf1820162fc4843d3bdefae1f08443f",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/calendar-animation-capture.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "calendar-and-safari",
+      "provenance": {
+        "date": "2026-12-14T16:42:18.911Z",
+        "original_path": "/tmp/calendar-animation-capture.m",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final pre-cleanup snapshot",
+        "edits": [
+          "2026-12-14T16:47:00.382Z",
+          "2026-12-14T16:47:50.696Z",
+          "2026-12-14T16:52:43.426Z"
+        ]
+      },
+      "sha256": "7bd46a84a1032da81477b45b92740f6b228c3f29ef2833857e80e458b111d422",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/safari-animation-observer.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "calendar-and-safari",
+      "provenance": {
+        "date": "2026-12-14T17:19:58.459Z",
+        "original_path": "/tmp/safari-animation-observer.m",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final pre-cleanup snapshot",
+        "edits": [
+          "2026-12-14T17:21:22.219Z",
+          "2026-12-14T17:25:11.244Z"
+        ]
+      },
+      "sha256": "32fa60e29897c08e869ed1917a0f417982a16a454863e79dcfbb7a694bb26303",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/safari-animation/drag.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "calendar-and-safari",
+      "provenance": {
+        "date": "2026-12-14T18:05:00.445Z",
+        "original_path": "/tmp/safari-animation.9WaCQ7/drag.m",
+        "method": "Complete raw write plus recorded successful edits",
+        "status": "Final pre-cleanup snapshot",
+        "edits": [
+          "2026-12-14T18:07:10.443Z"
+        ]
+      },
+      "sha256": "492d89f119bf18a87a8f33b00e93823a986b55b8a94964ab71b709b54b72776d",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-watchdog-8310.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T04:42:23.547Z",
+        "original_path": "/tmp/dell-watchdog-8310.sh",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": [
+          "Private cache-directory literal replaced with required INSTRUMENTS_CACHE_DIRECTORY"
+        ]
+      },
+      "sha256": "0f0fcab371f92099c32d36653c41c7aeeeefc626ca6f1927c8660b31d385214e",
+      "limitations": [],
+      "modifications": [
+        "Private cache-directory literal replaced with required INSTRUMENTS_CACHE_DIRECTORY"
+      ]
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-compare-8310.applescript",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T04:42:53.458Z",
+        "original_path": "/tmp/dell-compare-8310.applescript",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": []
+      },
+      "sha256": "a1b938670e23b4fd89346689144531a13adb41e5213e770852c8c4e2410ebf47",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-gui-lifecycle/watchdog.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:07:09.192Z",
+        "original_path": "/tmp/dell-gui-lifecycle.zx4mKA/watchdog.sh",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": [
+          "Private cache-directory literal replaced with required INSTRUMENTS_CACHE_DIRECTORY"
+        ]
+      },
+      "sha256": "b8c317c70f82f8308179015de056e4a9c22c762c5f574e8313fddd802c517d13",
+      "limitations": [],
+      "modifications": [
+        "Private cache-directory literal replaced with required INSTRUMENTS_CACHE_DIRECTORY"
+      ]
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-gui-lifecycle/start.applescript",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:07:09.192Z",
+        "original_path": "/tmp/dell-gui-lifecycle.zx4mKA/start.applescript",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": []
+      },
+      "sha256": "42f9f6239aadca4ecc60ee4400bd2887629170918cef42b872eda9c0990503b3",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-gui-lifecycle/stop.applescript",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:07:09.192Z",
+        "original_path": "/tmp/dell-gui-lifecycle.zx4mKA/stop.applescript",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": []
+      },
+      "sha256": "3a4d669ebc78ef982308278f75032973033c0430903e0d3d8fd7ab2e56fc2690",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-transition/watchdog.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:28:41.141Z",
+        "original_path": "/tmp/dell-transition.n7GZv7/watchdog.sh",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": [
+          "Private cache-directory literal replaced with required INSTRUMENTS_CACHE_DIRECTORY"
+        ]
+      },
+      "sha256": "ad7aea1bc75c7132909835a2014915fc0228d22e58b586f91a7f14b12aff5cf9",
+      "limitations": [],
+      "modifications": [
+        "Private cache-directory literal replaced with required INSTRUMENTS_CACHE_DIRECTORY"
+      ]
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-transition/ready.applescript",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:28:41.141Z",
+        "original_path": "/tmp/dell-transition.n7GZv7/ready.applescript",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": []
+      },
+      "sha256": "96fe1f433b0f7240b867b89da6248427a9c6f2d8655a9c17d1a947ed1a11c51c",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-transition/record.applescript",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:28:41.141Z",
+        "original_path": "/tmp/dell-transition.n7GZv7/record.applescript",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": []
+      },
+      "sha256": "23cf8be4d904a752b449c561c6b3710982badc14ebb136e6ad824ec7c7178094",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-transition/stop.applescript",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:28:41.141Z",
+        "original_path": "/tmp/dell-transition.n7GZv7/stop.applescript",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": []
+      },
+      "sha256": "1310012d7539108a86e36b17387697c26273e02fa021ba16a9a54c9c52f90349",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-transition/vm_io.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:28:41.141Z",
+        "original_path": "/tmp/dell-transition.n7GZv7/vm_io.sh",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": []
+      },
+      "sha256": "0e094a703bd4aca1e7f7a20a20595a44fb9c159351e91e8bf96db99e9664795f",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-transition/controller.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "instruments-lifecycle-and-watchdogs",
+      "provenance": {
+        "date": "2026-12-11T15:28:41.141Z",
+        "original_path": "/tmp/dell-transition.n7GZv7/controller.sh",
+        "method": "Complete recorded original write",
+        "status": "Historical wrapper; no recovery execution",
+        "privacy_changes": []
+      },
+      "sha256": "2d3ab99b91877017902ca6e5aaf925bcc183844e7771dbe5c2afd1970cee7fc6",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-10T22-53-12-142Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-10T22:53:12.142Z",
+        "intent": "Compiling a rotation test helper",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "2a5e81d3a67f8b747721995078a47a9835463af554e0bea2b929a76b6efcace0",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-10T22-53-17-327Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-10T22:53:17.327Z",
+        "intent": "Compiling SkyLight rotation helper",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "65d71b17c2bbd92a8b8a91fa0b9113ca256184be2b352af2e5e805f01ed51697",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-10T23-17-30-779Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-10T23:17:30.779Z",
+        "intent": "Starting motion sampler in background",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "4f9b94d39acc719427fadd2906c0ab09d2faf4e57296ff32c26c6ead69676e84",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-10T23-33-32-411Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-10T23:33:32.411Z",
+        "intent": "Starting transition trace sampler",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "e2c185fb930848dd421f6ca503ab75d974a45844c5258167a6ab99ef84d18aab",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-10T23-34-27-871Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-10T23:34:27.871Z",
+        "intent": "Starting page-fault sampler",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "47ae18dc30c1901e14f5830374fa8dd37ad3d25afab59e56498d2850acc8ccbd",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-11T04-51-22-433Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-11T04:51:22.433Z",
+        "intent": "Running RAM-only trace reservation control",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "e7c160e581bbd305d7434f33689a9701dac6c9602d34406e0e498ddbae7b2da3",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-11T04-54-30-211Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-11T04:54:30.211Z",
+        "intent": "Running bounded RAM-only event tracing",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "abeed50a612db8be6e59d56d968f2fd3f8c91f3f5dc696e34ef9fbc88a418e3d",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-11T04-56-47-344Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-11T04:56:47.344Z",
+        "intent": "Running corrected circular tracing control",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "4029ff33a1be54c25a746a38e4b1554715f35734526622dada66d31a551d5e3f",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-11T14-47-37-030Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-11T14:47:37.030Z",
+        "intent": "Restarting original collector behind readiness dialog",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "1a179845dc842fe30531b16279b4a73e779ff7cf12041efc47b167cad7f1eb53",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-14T03-47-45-686Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-14T03:47:45.686Z",
+        "method": "Complete original capture-wrapper Bash tool-call body, not a newly executed script",
+        "replaces": "J command records at this timestamp; this is the source-writing command, not the output-file check",
+        "warning": "Privileged historical WindowServer sampling/spindump wrapper; archive only. Any private home prefix is represented by ${HOME}."
+      },
+      "sha256": "e84f2a4b419b9cdd86fe38b98257cff78d26b2e62c393814c5d3df35ba7b8d33",
+      "limitations": [],
+      "recoveryCorrection": "authoritative recovery correction",
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-14T04-12-42-547Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-14T04:12:42.547Z",
+        "intent": "Opening privileged A/B/C measurement script",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "2df04a76bbb8092a440e6143ed1398ad44684a8d90e89dff2ba67a3a85b2b13d",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-14T17-54-38-150Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-14T17:54:38.150Z",
+        "intent": "Profiling WindowServer with administrator approval",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "0684313a4de9959a99f29a3fbe8ebd4d904793d7340861cbd20b7d8dc12d8fe2",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-14T18-05-22-286Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-14T18:05:22.286Z",
+        "intent": "Preparing owned blank-tab control window",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "12931bb9971af99beed08896ad2347475f9ef9f9999cb2149f16f37093371f7a",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-14T18-07-28-886Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-embedded-trace-and-ui-control-bodies",
+      "provenance": {
+        "date": "2026-12-14T18:07:28.886Z",
+        "intent": "Running isolated Safari drag control",
+        "method": "Complete recorded Bash tool-call body, including embedded source/heredocs",
+        "status": "Original investigation only; not executed during recovery",
+        "historical_file_name": false
+      },
+      "sha256": "1440e0ee868bfb8bc0ba097870f981c6f05d4a31d171189ebd08d4b9b419756a",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-axdepth.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-ax-and-menu-inventory",
+      "provenance": {
+        "date": "2026-12-14T14:21:09.714Z",
+        "original_path": "/tmp/dell-axdepth.m",
+        "intent": "Measuring view-tree depth per app",
+        "method": "Complete original quoted heredoc",
+        "status": "Final recorded source snapshot",
+        "edits": []
+      },
+      "sha256": "d05595bb9646f579d3bb295a6add08c937dcd132cc0450d95d3c47ef8c29091e",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-ferdium.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-ax-and-menu-inventory",
+      "provenance": {
+        "date": "2026-12-14T14:21:41.569Z",
+        "original_path": "/tmp/dell-ferdium.m",
+        "intent": "Finding which Ferdium view is deepest",
+        "method": "Complete original quoted heredoc",
+        "status": "Final recorded source snapshot",
+        "edits": []
+      },
+      "sha256": "ebcf81997edd518763c9404607a22f2e699b172030a86b3c65763ed615c44563",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-ferdium2.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-ax-and-menu-inventory",
+      "provenance": {
+        "date": "2026-12-14T14:22:01.204Z",
+        "original_path": "/tmp/dell-ferdium2.m",
+        "intent": "Locating the heaviest branch of Ferdium's page",
+        "method": "Complete original quoted heredoc",
+        "status": "Final recorded source snapshot",
+        "edits": [
+          {
+            "date": "2026-12-14T14:22:05.483Z",
+            "method": "Recorded Python literal replacements"
+          }
+        ]
+      },
+      "sha256": "bfe2c593ce222225791e216e849d780aadb8a4b4914b6d0a3c260f3ca1e9eab9",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-ferdium3.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-ax-and-menu-inventory",
+      "provenance": {
+        "date": "2026-12-14T14:22:26.140Z",
+        "original_path": "/tmp/dell-ferdium3.m",
+        "method": "Original heredoc followed by the same recorded command's Python deletion of the stray walk stub",
+        "replaces": "K final dell-ferdium3.m only, not its before-rewrite variant",
+        "warning": "Historical AX inspector, with original PID and potential title output; no collected titles are included and no execution is authorized by this archive."
+      },
+      "sha256": "305aeb6ea6b1cf743978b0fb118847545ba0e110edc8e95a44959ee4c19a6375",
+      "limitations": [],
+      "recoveryCorrection": "authoritative recovery correction",
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-ferdium3.m.before-rewrite",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-ax-and-menu-inventory",
+      "provenance": {
+        "date": "2026-12-14T14:22:17.947Z",
+        "original_path": "/tmp/dell-ferdium3.m",
+        "intent": "Finding live animated content in Ferdium services",
+        "method": "Complete original quoted heredoc",
+        "status": "Earlier failed/superseded snapshot",
+        "edits": []
+      },
+      "sha256": "ff885acb5aebb804421d9b6d1a475106a332f5436700f11ecf7e9d0036b0ac3d",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-menubar.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-ax-and-menu-inventory",
+      "provenance": {
+        "date": "2026-12-14T14:23:41.476Z",
+        "original_path": "/tmp/dell-menubar.m",
+        "method": "Original heredoc plus both recorded same-command Python removals",
+        "replaces": "K final dell-menubar.m",
+        "status": "Still failed compilation with undeclared AppKit class identifiers; not a valid menu-bar geometry measurement."
+      },
+      "sha256": "81c9de4049cbf90b72da07fd52a76fa9a984dd19d0d0afc38f98b2beb332d15f",
+      "limitations": [],
+      "recoveryCorrection": "authoritative recovery correction",
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dell-mb.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "original-ax-and-menu-inventory",
+      "provenance": {
+        "date": "2026-12-14T14:23:52.867Z",
+        "original_path": "/tmp/dell-mb.m",
+        "intent": "Verifying menu-bar setting and geometry",
+        "method": "Complete original quoted heredoc",
+        "status": "Final recorded source snapshot",
+        "edits": [
+          {
+            "date": "2026-12-14T14:23:57.552Z",
+            "method": "Recorded Python literal replacements"
+          }
+        ]
+      },
+      "sha256": "a93729c8910f353b0d3d464752e618a88f2421ce139dc2080a20c264b418cf5b",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dirty-rectangle/generated-first-bridge.c",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "invalid-dirty-rectangle-sdk-bridge",
+      "provenance": {
+        "date": "2026-12-14T04:09:24.458Z",
+        "original_path": "/tmp/dell-dirty.c",
+        "method": "Original write, exact successful 04:09:17 header-line replacement, and literal transformations from the recorded first generator",
+        "replaces": "L generated-first-bridge.c",
+        "status": "Invalid historical attempt; malformed enum is retained, not repaired."
+      },
+      "sha256": "14fdcee3ee4fa8f1c937274673a33a888605c55a6d8a018f88826363e117f0d7",
+      "limitations": [],
+      "recoveryCorrection": "authoritative recovery correction",
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dirty-rectangle/final-unfinished-bridge.m",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "invalid-dirty-rectangle-sdk-bridge",
+      "provenance": {
+        "date": "2026-12-14T04:09:33.718Z",
+        "original_path": "/tmp/dell-dirty.m",
+        "method": "Same exact header replacement, recorded symbol aliases and key substitutions, then recorded declaration insertion",
+        "replaces": "L final-unfinished-bridge.m, not F's earlier pre-generator snapshot",
+        "status": "Invalid unfinished SDK bridge. The generator assigned defs but never appended it; no invented implementations have been added."
+      },
+      "sha256": "a54a3035c9ab4af85a923bccc1280863b8adcae95724edc2c3e83f677e00c054",
+      "limitations": [],
+      "recoveryCorrection": "authoritative recovery correction",
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dirty-rectangle/dell-probe-exports.s",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "invalid-dirty-rectangle-sdk-bridge",
+      "provenance": {
+        "date": "2026-12-14T04:09:24.458Z",
+        "method": "Complete recorded quoted heredoc",
+        "status": "Historical alias source; not a validated working build"
+      },
+      "sha256": "6d2aeeba7217dec1137b2dbdf3956d28383769cfe25f7fbac0f51d65b922dfcf",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-14T04-09-24-458Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "invalid-dirty-rectangle-sdk-bridge",
+      "provenance": {
+        "date": "2026-12-14T04:09:24.458Z",
+        "method": "Complete original source-generation/compile command record",
+        "status": "Archive only; no execution during recovery"
+      },
+      "sha256": "dd037474e05b041a1d4f5613779d7b8b4eeb6a7619b5c37a8ae1d39720943fae",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/recorded-commands/2026-12-14T04-09-33-718Z.sh",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "invalid-dirty-rectangle-sdk-bridge",
+      "provenance": {
+        "date": "2026-12-14T04:09:33.718Z",
+        "method": "Complete original source-generation/compile command record",
+        "status": "Archive only; no execution during recovery"
+      },
+      "sha256": "123d11ad8cb8866451c1c595a2ad6481299ecdda1ee645cadab64d088a4c5fc2",
+      "limitations": [],
+      "modifications": []
+    },
+    {
+      "path": "archive/2026-12-10-14/dellsmooth-daemon/superseded-socket-prototype/main.swift",
+      "origin": "complete historical source or command snapshot recovered from successful tool records",
+      "group": "superseded-original-daemon",
+      "provenance": {
+        "date": "2026-12-14T01:45:39.284Z",
+        "original_path": "/tmp/dellsmooth-build.TgRhgB/main.swift",
+        "method": "Complete raw write plus successful recorded edits, honoring replace_all and observed indentation adjustment",
+        "status": "Superseded immediately before the 01:55:56 rewrite; not the final CLI",
+        "edits": [
+          "2026-12-14T01:45:42.876Z",
+          "2026-12-14T01:45:45.042Z",
+          "2026-12-14T01:45:50.889Z",
+          "2026-12-14T01:45:52.658Z",
+          "2026-12-14T01:45:54.040Z",
+          "2026-12-14T01:45:55.428Z",
+          "2026-12-14T01:45:57.264Z",
+          "2026-12-14T01:45:58.614Z",
+          "2026-12-14T01:46:00.520Z",
+          "2026-12-14T01:46:08.395Z",
+          "2026-12-14T01:46:35.625Z",
+          "2026-12-14T01:46:37.147Z",
+          "2026-12-14T01:46:56.709Z",
+          "2026-12-14T01:47:15.326Z",
+          "2026-12-14T01:47:18.374Z",
+          "2026-12-14T01:47:20.772Z",
+          "2026-12-14T01:47:38.084Z",
+          "2026-12-14T01:47:39.897Z",
+          "2026-12-14T01:47:41.416Z",
+          "2026-12-14T01:47:52.770Z",
+          "2026-12-14T01:47:54.335Z",
+          "2026-12-14T01:48:10.637Z",
+          "2026-12-14T01:48:28.174Z",
+          "2026-12-14T01:48:46.178Z",
+          "2026-12-14T01:48:50.889Z",
+          "2026-12-14T01:48:52.571Z",
+          "2026-12-14T01:49:03.431Z",
+          "2026-12-14T01:49:23.378Z",
+          "2026-12-14T01:49:28.028Z",
+          "2026-12-14T01:49:30.651Z",
+          "2026-12-14T01:49:32.629Z",
+          "2026-12-14T01:49:34.088Z",
+          "2026-12-14T01:49:35.504Z",
+          "2026-12-14T01:49:37.025Z",
+          "2026-12-14T01:49:38.333Z",
+          "2026-12-14T01:49:42.612Z",
+          "2026-12-14T01:49:48.025Z",
+          "2026-12-14T01:49:49.441Z",
+          "2026-12-14T01:49:54.471Z",
+          "2026-12-14T01:50:01.497Z",
+          "2026-12-14T01:50:28.427Z",
+          "2026-12-14T01:50:30.054Z",
+          "2026-12-14T01:50:31.728Z",
+          "2026-12-14T01:50:58.831Z",
+          "2026-12-14T01:51:27.990Z",
+          "2026-12-14T01:51:29.501Z",
+          "2026-12-14T01:51:30.843Z",
+          "2026-12-14T01:51:58.454Z",
+          "2026-12-14T01:52:00.195Z",
+          "2026-12-14T01:52:01.557Z",
+          "2026-12-14T01:52:30.543Z",
+          "2026-12-14T01:53:01.200Z",
+          "2026-12-14T01:53:02.678Z",
+          "2026-12-14T01:53:05.738Z",
+          "2026-12-14T01:53:07.256Z",
+          "2026-12-14T01:53:09.398Z",
+          "2026-12-14T01:53:10.929Z",
+          "2026-12-14T01:53:12.405Z",
+          "2026-12-14T01:53:14.371Z",
+          "2026-12-14T01:53:15.706Z",
+          "2026-12-14T01:53:17.355Z",
+          "2026-12-14T01:53:21.295Z",
+          "2026-12-14T01:53:24.094Z",
+          "2026-12-14T01:53:25.678Z",
+          "2026-12-14T01:53:27.352Z",
+          "2026-12-14T01:53:28.749Z",
+          "2026-12-14T01:53:30.378Z",
+          "2026-12-14T01:53:32.748Z",
+          "2026-12-14T01:53:34.595Z",
+          "2026-12-14T01:53:36.031Z",
+          "2026-12-14T01:53:44.725Z",
+          "2026-12-14T01:53:46.418Z",
+          "2026-12-14T01:53:51.334Z",
+          "2026-12-14T01:53:52.778Z",
+          "2026-12-14T01:54:27.362Z",
+          "2026-12-14T01:54:29.324Z",
+          "2026-12-14T01:54:52.169Z",
+          "2026-12-14T01:54:56.473Z"
+        ]
+      },
+      "sha256": "4f93392299fe7d744ba37fe883d5b8abc7776c2983c8cab489b4c7430b245679",
+      "limitations": [],
       "modifications": []
     }
   ]

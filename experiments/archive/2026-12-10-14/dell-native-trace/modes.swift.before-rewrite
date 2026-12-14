@@ -1,0 +1,19 @@
+import AppKit
+import CoreGraphics
+
+for screen in NSScreen.screens {
+    let name = screen.localizedName
+    guard let number = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else { continue }
+    let id = number.uint32Value
+    guard let mode = CGDisplayCopyDisplayMode(id) else { continue }
+    print("DISPLAY name=\(name) id=\(id) logical=\(CGDisplayModeGetWidth(mode))x\(CGDisplayModeGetHeight(mode)) backing=\(CGDisplayModeGetPixelWidth(mode))x\(CGDisplayModeGetPixelHeight(mode)) hz=\(CGDisplayModeGetRefreshRate(mode)) flags=\(String(CGDisplayModeGetIOFlags(mode), radix: 16)) usable=\(CGDisplayModeIsUsableForDesktopGUI(mode)) bounds=\(CGDisplayBounds(id))")
+    let all = CGDisplayCopyAllDisplayModes(id, nil) as? [CGDisplayMode] ?? []
+    for item in all {
+        let w = CGDisplayModeGetWidth(item), h = CGDisplayModeGetHeight(item)
+        let pw = CGDisplayModeGetPixelWidth(item), ph = CGDisplayModeGetPixelHeight(item)
+        let hz = CGDisplayModeGetRefreshRate(item)
+        if (w == 1080 && h == 1920) || (w == 1920 && h == 1080) || (w == 3008 && h == 1692) || (w == 3360 && h == 1890) {
+            print("MODE logical=\(w)x\(h) backing=\(pw)x\(ph) hz=\(hz) flags=\(String(CGDisplayModeGetIOFlags(item), radix: 16)) usable=\(CGDisplayModeIsUsableForDesktopGUI(item))")
+        }
+    }
+}

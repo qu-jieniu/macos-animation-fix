@@ -1,0 +1,41 @@
+import CoreGraphics
+import CoreVideo
+import Foundation
+
+print("screenCapturePreflight=\(CGPreflightScreenCaptureAccess())")
+for displayID: CGDirectDisplayID in [1, 2] {
+    var link: CVDisplayLink?
+    let create = CVDisplayLinkCreateWithCGDisplay(displayID, &link)
+    guard create == kCVReturnSuccess, let link else {
+        print("display=\(displayID) createError=\(create)")
+        continue
+    }
+    let expected = 1.0 / CVDisplayLinkGetActualOutputVideoRefreshPeriod(link)
+    let lock = NSLock()
+    var times: [Double] = []
+    let handler = CVDisplayLinkOutputHandler { (displayLink: CVDisplayLink, now: UnsafePointer<CVTimeStamp>, output: UnsafePointer<CVTimeStamp>, inputFlags: CVOptionFlags, outputFlags: UnsafeMutablePointer<CVOptionFlags>) -> CVReturn in
+        let host = Double(output.pointee.hostTime) / Double(output.pointee.hostTimeScale)
+        lock.lock(); times.append(host); lock.unlock()
+        return kCVReturnSuccess
+    }
+    let set = CVDisplayLinkSetOutputHandler(link, handler)
+    guard set == kCVReturnSuccess else {
+        print("display=\(displayID) handlerError=\(set)")
+        continue
+    }
+    let start = CVDisplayLinkStart(link)
+    guard start == kCVReturnSuccess else {
+        print("display=\(displayID) startError=\(start)")
+        continue
+    }
+    Thread.sleep(forTimeInterval: 5)
+    CVDisplayLinkStop(link)
+    lock.lock(); defer { lock.unlock() }
+    let deltas = zip(times, times.dropFirst()).map { $1 - $0 }
+    let sorted = deltas.sorted()
+    let median = sorted.isEmpty ? 0 : sorted[sorted.count / 2]
+    let maximum = sorted.last ?? 0
+    let minimum = sorted.first ?? 0
+    let late = deltas.filter { $0 > expected * 1.5 }.count
+    print("display=\(displayID) callbacks=\(times.count) expectedHz=\(expected) measuredHz=\(median == 0 ? 0 : 1 / median) minMs=\(minimum * 1000) medianMs=\(median * 1000) maxMs=\(maximum * 1000) intervalsOver150Percent=\(late)")
+}
